@@ -1,0 +1,71 @@
+{{template "layouts.app" .}}
+
+{{define "title"}}Users — {{config.App.Name}}{{end}}
+
+{{define "content"}}
+    <div class="users-page">
+        <div class="page-header">
+            <h1>User Management</h1>
+            {{if can (createUser)}}
+                <a href="{{route "users.create"}}" class="btn btn-primary">+ New User</a>
+            {{end}}
+        </div>
+
+        {{with session "status"}}
+            <div class="form-success">{{.}}</div>
+        {{end}}
+
+        <div class="users-table-container">
+            {{if eq (len .Users) 0}}
+                <div class="empty-state">
+                    <p>No users registered.</p>
+                </div>
+            {{else}}
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .Users}}
+                            {{$isSelf := eq .ID $.CurrentUserID}}
+                            <tr class="user-row">
+                                <td class="user-id">{{.ID}}</td>
+                                <td class="user-username">
+                                    {{.Username}}{{if $isSelf}} (you){{end}}
+                                </td>
+                                <td class="user-email">{{.Email}}</td>
+                                <td class="user-role">
+                                    <span class="role-badge role-{{.Role}}">{{.Role}}</span>
+                                </td>
+                                <td class="user-actions">
+                                    {{if can (createUser)}}
+                                        <a href="{{route "users.edit" "user" .ID}}" class="btn btn-sm btn-secondary">Edit</a>
+                                        <form method="POST" action="{{route "users.destroy" "user" .ID}}" class="inline-form">
+                                            {{csrfField}}
+                                            {{methodField "DELETE"}}
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-danger"
+                                                {{if not (can (deleteUser .))}}disabled title="You cannot delete your own account"{{end}}
+                                            >
+                                                Delete
+                                            </button>
+                                        </form>
+                                    {{else}}
+                                        <span class="text-muted">Read-only</span>
+                                    {{end}}
+                                </td>
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            {{end}}
+        </div>
+    </div>
+{{end}}

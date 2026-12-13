@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{block "title" .}}{{config.App.Name}}{{end}}</title>
+        <link rel="stylesheet" href="/css/app.css">
+    </head>
+    <body>
+        <div class="app-container">
+            <nav class="main-nav">
+                <div class="nav-brand">
+                    <a href="{{route "welcome"}}">User App</a>
+                </div>
+                <div class="nav-links">
+                    {{with user}}
+                        <span class="nav-user">
+                            Hello, {{.Username}}
+                            {{if .IsAdmin}}
+                                <span class="role-badge role-admin">admin</span>
+                            {{end}}
+                        </span>
+                        <a href="{{route "home"}}" class="nav-link">Users</a>
+                        <form method="POST" action="{{route "logout"}}" class="inline-form">
+                            {{csrfField}}
+                            <button type="submit" class="btn btn-sm btn-secondary">Log out</button>
+                        </form>
+                    {{else}}
+                        <a href="{{route "login"}}" class="nav-link">Log in</a>
+                    {{end}}
+                </div>
+            </nav>
+
+            <main class="main-content">
+                {{block "content" .}}{{end}}
+            </main>
+
+            <footer class="main-footer">
+                <p>User App — Laravel for Go</p>
+            </footer>
+        </div>
+    </body>
+</html>

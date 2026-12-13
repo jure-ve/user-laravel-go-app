@@ -1,0 +1,11 @@
+{{template "layouts.app" .}}
+
+{{define "title"}}{{.Status}} — {{config.App.Name}}{{end}}
+
+{{define "content"}}
+    <div class="not-found-page">
+        <h1>{{.Status}}</h1>
+        <p>{{.Message | default "You do not have permission to perform this action"}}</p>
+        <a href="{{route "home"}}" class="btn btn-primary">Back to users</a>
+    </div>
+{{end}}

@@ -1,0 +1,30 @@
+{{template "layouts.app" .}}
+
+{{define "title"}}Home — {{config.App.Name}}{{end}}
+
+{{define "content"}}
+    <div class="home-page">
+        <div class="hero">
+            <h1>Welcome to User App</h1>
+            <p>User management system with server-side authentication and authorization</p>
+            <div class="hero-actions">
+                <a href="{{route "login"}}" class="btn btn-primary">Log in</a>
+                <a href="{{route "home"}}" class="btn btn-secondary">View Users</a>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <h3>🔐 Secure Authentication</h3>
+                <p>Login with encrypted session cookies and bcrypt-hashed passwords</p>
+            </div>
+            <div class="feature">
+                <h3>🛡️ Policy-Based Authorization</h3>
+                <p>Server-side access control with typed role policies and CSRF protection</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ Full-Stack in Go</h3>
+                <p>Routes, models, validation, and server-rendered HTML views with Laravel for Go</p>
+            </div>
+        </div>
+    </div>
+{{end}}

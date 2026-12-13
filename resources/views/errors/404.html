@@ -1,0 +1,11 @@
+{{template "layouts.app" .}}
+
+{{define "title"}}{{.Status}} — {{config.App.Name}}{{end}}
+
+{{define "content"}}
+    <div class="not-found-page">
+        <h1>{{.Status}}</h1>
+        <p>{{.Message | default "Page not found"}}</p>
+        <a href="{{route "welcome"}}" class="btn btn-primary">Back to home</a>
+    </div>
+{{end}}
