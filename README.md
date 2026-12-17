@@ -2,9 +2,9 @@
 
 **Español** | [English](README.en.md)
 
-Aplicación web full-stack construida únicamente con **Laravel for Go** (`go.laravel.com v0.3.0`, en beta), que implementa autenticación basada en cookies de sesión, CRUD de usuarios sobre SQLite en Go puro, validación tipada, transacciones atómicas y autorización real en el servidor mediante funciones de política.
+Aplicación web full-stack construida únicamente con **Laravel for Go** (`go.laravel.com v0.4.0`, en beta), que implementa autenticación basada en cookies de sesión, CRUD de usuarios sobre SQLite en Go puro, validación tipada, transacciones atómicas y autorización real en el servidor mediante funciones de política.
 
-> **Nota sobre la versión:** `go.laravel.com v0.3.0` se encuentra actualmente en **beta** y requiere **Go 1.27 o superior**.
+> **Nota sobre la versión:** `go.laravel.com v0.4.0` se encuentra actualmente en **beta** y requiere **Go 1.27 o superior**.
 
 ## Características
 
@@ -135,6 +135,9 @@ go run . route:list
 
 ## Recursos y Documentación
 
+- [Construyendo una aplicación Full-Stack en Go con Laravel for Go](https://juredev.com/blog/2026/12/construyendo-aplicacion-full-stack-laravel-go/) — recorrido paso a paso construyendo esta aplicación (SQLite, sesiones, autorización y vistas `html/template`).
+- [Testing en Laravel for Go: HTTP, seguridad, factories, time travel y `-race`](https://juredev.com/blog/2026/12/testing-laravel-go-http-seguridad-factories-time-travel/) — guía práctica sobre la suite de pruebas de este repositorio con `laraveltest`.
+- [Nota de actualización a v0.4.0](docs/actualizacion-v0.4.0.md) — resumen de cambios aplicados al migrar de `v0.3.0` a `v0.4.0`.
 - [Laravel for Go](https://laravel.com/go) — página oficial del framework.
 - [Documentación de Laravel for Go](https://laravel.com/go/docs) — guías y referencia oficial.
 - [Documentación de Laravel](https://laravel.com/docs) — documentación general del ecosistema.

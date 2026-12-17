@@ -145,7 +145,7 @@ func Store(r *web.Request) *web.Response {
 }
 
 func Edit(r *web.Request) *web.Response {
-	target, err := model.FromRoute[models.User](r, "user")
+	target, err := model.FromRoute[models.User](r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -161,7 +161,7 @@ func Edit(r *web.Request) *web.Response {
 }
 
 func Update(r *web.Request) *web.Response {
-	target, err := model.FromRoute[models.User](r, "user")
+	target, err := model.FromRoute[models.User](r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -206,7 +206,7 @@ func Update(r *web.Request) *web.Response {
 }
 
 func Destroy(r *web.Request) *web.Response {
-	target, err := model.FromRoute[models.User](r, "user")
+	target, err := model.FromRoute[models.User](r)
 	if err != nil {
 		return web.Fail(err)
 	}

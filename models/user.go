@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"go.laravel.com/auth"
+	"go.laravel.com/model"
 )
 
 type UserRole string
@@ -20,6 +21,8 @@ func (r UserRole) IsAdmin() bool {
 }
 
 type User struct {
+	model.Model
+
 	ID            int64     `json:"id"`
 	Username      string    `json:"username"`
 	Email         string    `json:"email"`
